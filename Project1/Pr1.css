@@ -18,7 +18,7 @@ body {
     box-shadow: 0 0 7px 5px rgba(0, 0, 0, 0.5);
 }
 
-.container h2 {
+.container h1 {
     font-size: 24px;
     line-height: 24px;
     padding: 30px;
@@ -31,10 +31,18 @@ body {
     margin: 20px auto;
 }
 
-.lock{
+.lock {
     padding: 8px 11px;
 }
 
+.fa-user {
+    padding: 8px 11px;
+}
+
+.fa-envelope {
+    padding: 7px 10px;
+}
+ 
 .name {
     width: 45%;
     padding: 8px 0 8px 40px;
@@ -106,4 +114,63 @@ body {
     background: #fafafa;
     border-color: black;
     outline: none;
+}
+
+.arrow {
+    position: absolute;
+    top: calc(50% - 4px);
+    right: 15px;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+    border-width: 8px 5px 0 5px;
+    border-style: solid;
+    border-color: #7b7b7b transparent transparent transparent;
+}
+
+.states:hover + .arrow, .states:focus + .arrow {
+    border-top-color: blue;
+}
+
+.check {
+    margin-right: 15px;
+    position: relative;
+}
+
+.check::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 8px;vertical-align: 2px;
+    border: 2px solid #cccccc;
+    padding: 2.5px;
+    background-color: transparent;
+    background-clip: content-box;
+    transition: all 0.2s ease;
+}
+
+.check::after {
+    border-right: 2px solid black;
+    border-top: 2px solid black;
+    content: "";
+    height: 20px;
+    left: 2px;
+    position: absolute;
+    top: 7px;
+    width: 7px;
+    transform-origin: left top;
+    transform: scaleX(-1) rotate(135deg);
+    display: none;
+}
+
+.check-buttom {
+    border: 0;
+    clip: rect(0 0 0 0);
+    height: 1px;
+    width: 1px;
+    margin: 1px;
+    position: absolute;
+    overflow: hidden;
+    padding: 0
 }
